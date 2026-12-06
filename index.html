@@ -14,11 +14,11 @@ body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-s
 svg.g{overflow:visible}
 /* LOGIN */
 #login{display:flex;min-height:100vh}
-.l-hero{flex:1.15;position:relative;overflow:hidden;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:center;
+.l-hero{flex:1.15;position:relative;overflow:hidden;color:#fff;padding:48px 56px;display:flex;flex-direction:column;justify-content:center;
  background:radial-gradient(circle at 80% 15%,rgba(244,114,182,.7),transparent 45%),radial-gradient(circle at 15% 90%,rgba(34,211,238,.6),transparent 45%),radial-gradient(circle at 90% 90%,rgba(250,204,21,.45),transparent 35%),linear-gradient(135deg,#1e1b4b,#4338ca 55%,#7c3aed)}
-.l-hero h1{position:relative;font-size:clamp(2.2rem,5vw,3.8rem);margin:0;font-weight:800;letter-spacing:-.02em}
+.l-hero h1{position:relative;z-index:2;font-size:clamp(2.2rem,5vw,3.8rem);margin:0;font-weight:800;letter-spacing:-.02em}
 .l-hero h1 span{background:linear-gradient(90deg,#67e8f9,#fda4af);-webkit-background-clip:text;background-clip:text;color:transparent}
-.l-hero p{position:relative;font-size:1.15rem;opacity:.92;margin:12px 0 0;max-width:420px}
+.l-hero p{position:relative;z-index:2;font-size:1.15rem;opacity:.92;margin:12px 0 0;max-width:420px}
 .l-form{flex:1;display:flex;align-items:center;justify-content:center;padding:32px;background:#fff}
 .box{width:100%;max-width:380px}
 .box h2{margin:0 0 6px;font-size:1.8rem}
@@ -33,7 +33,7 @@ input.f:focus{outline:none;border-color:#6366f1;background:#fff}
 /* APP */
 .hero{position:relative;overflow:hidden;color:#fff;padding:36px 24px 90px;
  background:radial-gradient(circle at 85% 20%,rgba(236,72,153,.55),transparent 45%),radial-gradient(circle at 10% 90%,rgba(14,165,233,.55),transparent 45%),linear-gradient(125deg,#1e1b4b,#3730a3 55%,#6d28d9)}
-.wrap{position:relative;max-width:1000px;margin:0 auto}
+.wrap{position:relative;max-width:1000px;margin:0 auto;z-index:2}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}
 .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:99px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
 .out{background:#fff;color:#4338ca;border:0;border-radius:99px;padding:8px 18px;font-weight:700;cursor:pointer}
@@ -70,7 +70,7 @@ footer{text-align:center;font-size:.7rem;color:#97a0bd;padding:24px}
 .tc .e{font-size:3.4rem}
 .tc h2{margin:10px 0 8px;font-size:1.8rem}
 .tc p{color:#667094;line-height:1.5}
-@media(max-width:800px){#login{flex-direction:column}.l-hero{padding:36px 24px;min-height:300px}.art{width:130px}}
+@media(max-width:800px){#login{flex-direction:column}.l-hero{padding:36px 24px;min-height:300px}.art{width:120px}}
 </style>
 </head>
 <body>
@@ -84,10 +84,9 @@ footer{text-align:center;font-size:.7rem;color:#97a0bd;padding:24px}
 <!-- LOGIN -->
 <div id="login">
   <div class="l-hero">
-    <svg class="art g" style="color:#67e8f9;top:6%;right:8%;--r:-6deg;transform:rotate(-8deg)"><use href="#opt"/></svg>
-    <svg class="art g" style="color:#facc15;bottom:10%;right:14%;width:240px;animation-delay:-2s;transform:rotate(7deg)"><use href="#sun"/></svg>
-    <svg class="art g" style="color:#fda4af;bottom:6%;left:6%;width:170px;animation-delay:-4s;transform:rotate(-5deg)"><use href="#opt"/></svg>
-    <svg class="art g" style="color:#f472b6;top:34%;right:40%;width:150px;animation-delay:-1s;transform:rotate(10deg)"><use href="#sun"/></svg>
+    <svg class="art g" style="color:#67e8f9;top:6%;right:8%;transform:rotate(-8deg)"><use href="#opt"/></svg>
+    <svg class="art g" style="color:#facc15;bottom:10%;right:10%;width:240px;animation-delay:-2s;transform:rotate(7deg)"><use href="#sun"/></svg>
+    <svg class="art g" style="color:#fda4af;bottom:5%;left:5%;width:170px;animation-delay:-4s;transform:rotate(-5deg)"><use href="#opt"/></svg>
     <h1>Al Dar <span>Optics</span></h1>
     <p>See clearly. Serve brilliantly. Your forms and tools, all in one place.</p>
   </div>
@@ -129,9 +128,21 @@ footer{text-align:center;font-size:.7rem;color:#97a0bd;padding:24px}
 <script>
 /* ===== 1) REGISTERED USERS: add one line per staff / branch email (lowercase) ===== */
 var USERS={
- "majeed@aldaroptics.com":{name:"Majeed",role:"Admin"},
- "doha.branch@aldaroptics.com":{name:"Doha Branch",role:"Branch"},
- "staff1@aldaroptics.com":{name:"Ahmed",role:"Staff"}
+ "q1.lulualsadd@aldaroptics.com":{name:"Q1 Lulu Al Sadd",role:"Branch"},
+ "q2.luludring@aldaroptics.com":{name:"Q2 Lulu Dring",role:"Branch"},
+ "q3.luludring@aldaroptics.com":{name:"Q3 Lulu Dring",role:"Branch"},
+ "q4.matarqadeem@aldaroptics.com":{name:"Q4 Matar Qadeem",role:"Branch"},
+ "q5.alnasr@aldaroptics.com":{name:"Q5 Al Nasr",role:"Branch"},
+ "q9.lulugharafa@aldaroptics.com":{name:"Q9 Lulu Gharafa",role:"Branch"},
+ "q11.lulubarwa@aldaroptics.com":{name:"Q11 Lulu Barwa",role:"Branch"},
+ "q15.lulumessila@aldaroptics.com":{name:"Q15 Lulu Messila",role:"Branch"},
+ "q12.lulualkhor@aldaroptics.com":{name:"Q12 Lulu Al Khor",role:"Branch"},
+ "q14.alshaffi@aldaroptics.com":{name:"Q14 Al Shaffi",role:"Branch"},
+ "q18.aziziya@aldaroptics.com":{name:"Q18 Aziziya",role:"Branch"},
+ "sifnasmr2020@gmail.com":{name:"Sifnas",role:"Admin"},
+ "ebyshif2020@gmail.com":{name:"Ebyshif",role:"Admin"},
+ "procurement@aldaroptics.com":{name:"Procurement",role:"Admin"},
+ "lensstore@aldaroptics.com":{name:"Lens Store",role:"Admin"}
 };
 
 /* ===== 2) CARDS: copy one line to add. embed:true = opens inside portal and greets after submit =====
