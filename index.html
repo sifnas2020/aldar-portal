@@ -2,59 +2,82 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Al Dar Optics – Staff Portal</title>
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f4f6fb;--card:#fff;--text:#1b2437;--muted:#5d6881;--accent:#2f5bea;--border:#e1e6f0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#192032;--text:#e8ecf6;--muted:#9aa5bf;--accent:#7d9bff;--border:#2a3350}}
-:root[data-theme="dark"]{--bg:#0f1420;--card:#192032;--text:#e8ecf6;--muted:#9aa5bf;--accent:#7d9bff;--border:#2a3350}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:32px 20px 48px}
-h1{margin:0 0 6px;font-size:1.8rem}
-.sub{color:var(--muted);margin:0 0 28px}
-input{width:100%;padding:12px 14px;font-size:1rem;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);margin-bottom:22px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-a.card{display:block;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
-a.card:hover{transform:translateY(-3px);border-color:var(--accent)}
-.ic{font-size:2rem}
-.card h2{margin:10px 0 4px;font-size:1.15rem}
-.card p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
-.btn{color:var(--accent);font-weight:600}
+body{margin:0;background:#f3f5f8;color:#1c2536;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+header{background:#12284c;color:#fff}
+.bar{max-width:960px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:1.15rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tag{font-size:.85rem;color:#b8c4db}
+main{max-width:960px;margin:0 auto;padding:32px 24px 24px}
+.search{width:100%;max-width:380px;padding:10px 14px;font-size:.95rem;border:1px solid #cfd6e2;border-radius:6px;background:#fff;color:inherit;margin-bottom:28px}
+.search:focus{outline:2px solid #12284c;outline-offset:0}
+h2{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#5b6678;margin:0 0 12px}
+.group{margin-bottom:32px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+a.card{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #dde3ec;border-radius:8px;padding:16px 18px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+a.card:hover{border-color:#12284c;box-shadow:0 2px 8px rgba(18,40,76,.08)}
+.ic{flex:none;width:42px;height:42px;border-radius:8px;background:#eaeff7;color:#12284c;display:flex;align-items:center;justify-content:center}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.t{font-weight:600;font-size:1rem}
+.d{font-size:.85rem;color:#5b6678;margin-top:2px}
+.go{margin-left:auto;color:#9aa6ba;font-size:1.1rem}
 .hide{display:none}
-footer{margin-top:40px;text-align:center;font-size:.7rem;color:var(--muted);opacity:.55}
+footer{text-align:center;font-size:.7rem;color:#8a94a6;padding:24px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Al Dar Optics</h1>
-  <p class="sub">Staff Portal · all your forms and tools in one place.</p>
-  <input id="q" type="search" placeholder="Search…" aria-label="Search">
-  <div class="grid" id="grid"></div>
-  <footer>© Al Dar Optics · Majeed</footer>
-</div>
+<header><div class="bar"><div class="brand">Al Dar Optics</div><div class="tag">Staff Portal</div></div></header>
+<main>
+  <input class="search" id="q" type="search" placeholder="Search forms and tools" aria-label="Search">
+  <div id="root"></div>
+</main>
+<footer>© Al Dar Optics · Majeed</footer>
 <script>
-// Edit titles/descriptions here
+/* ADD NEW ITEMS HERE: copy one line, change the values.
+   icon options: alert, shield, glasses, file   |   group = section heading */
 var ITEMS=[
- {icon:"🚨",title:"Incident Report",desc:"Report an incident.",url:"https://docs.google.com/forms/d/e/1FAIpQLScqyU3cXQquRNeb6HozoFosmd4yZYryc7W5lVnSO5VSV-tLKQ/viewform?usp=header"},
- {icon:"🛠️",title:"Warranty Claim",desc:"Submit a warranty claim.",url:"https://docs.google.com/forms/d/e/1FAIpQLSfT2VXgLQHY1nfn6vP_IY3e-1IGe-Z1mgRjrDDBg2fm_kOUHw/viewform?usp=header"},
- {icon:"👓",title:"Lens Store",desc:"Open the lens store.",url:"https://script.google.com/macros/s/AKfycbyuQ5IdQe9gKX4LYx8m7zyfBLhZglFPlBg7YvTp5yEYod4NdIw-abwZHvLKWKyIq1ltCQ/exec"}
+ {group:"Forms",icon:"alert",title:"Incident Report",desc:"Report an incident",url:"https://docs.google.com/forms/d/e/1FAIpQLScqyU3cXQquRNeb6HozoFosmd4yZYryc7W5lVnSO5VSV-tLKQ/viewform?usp=header"},
+ {group:"Forms",icon:"shield",title:"Warranty Claim",desc:"Submit a warranty claim",url:"https://docs.google.com/forms/d/e/1FAIpQLSfT2VXgLQHY1nfn6vP_IY3e-1IGe-Z1mgRjrDDBg2fm_kOUHw/viewform?usp=header"},
+ {group:"Applications",icon:"glasses",title:"Lens Store",desc:"Open the lens store",url:"https://script.google.com/macros/s/AKfycbyuQ5IdQe9gKX4LYx8m7zyfBLhZglFPlBg7YvTp5yEYod4NdIw-abwZHvLKWKyIq1ltCQ/exec"}
 ];
-var grid=document.getElementById("grid");
+var ICONS={
+ alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ glasses:'<circle cx="6" cy="14" r="3.5"/><circle cx="18" cy="14" r="3.5"/><path d="M9.5 14h5M2.5 14L5 7M21.5 14L19 7"/>',
+ file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'
+};
+var root=document.getElementById("root"),groups={},order=[];
 ITEMS.forEach(function(it){
-  var a=document.createElement("a");
-  a.className="card";a.href=it.url;a.target="_blank";a.rel="noopener";
-  a.innerHTML='<div class="ic">'+it.icon+'</div><h2></h2><p></p><span class="btn">Open →</span>';
-  a.querySelector("h2").textContent=it.title;
-  a.querySelector("p").textContent=it.desc;
-  grid.appendChild(a);
+  var g=it.group||"Links";
+  if(!groups[g]){groups[g]=[];order.push(g);}
+  groups[g].push(it);
+});
+order.forEach(function(g){
+  var s=document.createElement("section");s.className="group";
+  var h=document.createElement("h2");h.textContent=g;s.appendChild(h);
+  var grid=document.createElement("div");grid.className="grid";
+  groups[g].forEach(function(it){
+    var a=document.createElement("a");
+    a.className="card";a.href=it.url;a.target="_blank";a.rel="noopener";
+    a.innerHTML='<div class="ic"><svg viewBox="0 0 24 24">'+(ICONS[it.icon]||ICONS.file)+'</svg></div><div><div class="t"></div><div class="d"></div></div><span class="go">&rsaquo;</span>';
+    a.querySelector(".t").textContent=it.title;
+    a.querySelector(".d").textContent=it.desc;
+    grid.appendChild(a);
+  });
+  s.appendChild(grid);root.appendChild(s);
 });
 document.getElementById("q").addEventListener("input",function(e){
   var v=e.target.value.toLowerCase();
-  Array.prototype.forEach.call(grid.children,function(c){
-    c.classList.toggle("hide",c.textContent.toLowerCase().indexOf(v)<0);
+  Array.prototype.forEach.call(root.children,function(s){
+    var any=false;
+    Array.prototype.forEach.call(s.querySelectorAll("a.card"),function(c){
+      var m=c.textContent.toLowerCase().indexOf(v)>=0;
+      c.classList.toggle("hide",!m);if(m)any=true;
+    });
+    s.classList.toggle("hide",!any);
   });
 });
 </script>
