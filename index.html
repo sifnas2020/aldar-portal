@@ -6,69 +6,143 @@
 <title>Al Dar Optics – Staff Portal</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#eef1f8;color:#1b2140;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;min-height:100vh}
-.hero{position:relative;overflow:hidden;color:#fff;padding:44px 24px 96px;
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#1b2140;background:#eef1f8;min-height:100vh}
+.hide{display:none!important}
+.art{position:absolute;width:210px;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+svg.g{overflow:visible}
+/* LOGIN */
+#login{display:flex;min-height:100vh}
+.l-hero{flex:1.15;position:relative;overflow:hidden;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:center;
+ background:radial-gradient(circle at 80% 15%,rgba(244,114,182,.7),transparent 45%),radial-gradient(circle at 15% 90%,rgba(34,211,238,.6),transparent 45%),radial-gradient(circle at 90% 90%,rgba(250,204,21,.45),transparent 35%),linear-gradient(135deg,#1e1b4b,#4338ca 55%,#7c3aed)}
+.l-hero h1{position:relative;font-size:clamp(2.2rem,5vw,3.8rem);margin:0;font-weight:800;letter-spacing:-.02em}
+.l-hero h1 span{background:linear-gradient(90deg,#67e8f9,#fda4af);-webkit-background-clip:text;background-clip:text;color:transparent}
+.l-hero p{position:relative;font-size:1.15rem;opacity:.92;margin:12px 0 0;max-width:420px}
+.l-form{flex:1;display:flex;align-items:center;justify-content:center;padding:32px;background:#fff}
+.box{width:100%;max-width:380px}
+.box h2{margin:0 0 6px;font-size:1.8rem}
+.box .s{color:#667094;margin:0 0 26px}
+label{font-weight:600;font-size:.9rem}
+input.f{width:100%;padding:15px 16px;margin:8px 0 18px;font-size:1rem;border:2px solid #dfe4f2;border-radius:12px;background:#f8f9fe;color:inherit}
+input.f:focus{outline:none;border-color:#6366f1;background:#fff}
+.btn{width:100%;padding:15px;border:0;border-radius:12px;font-size:1.05rem;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(90deg,#4f46e5,#c026d3);box-shadow:0 10px 24px -8px #7c3aed;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.err{color:#dc2626;font-size:.9rem;min-height:22px;margin-top:12px}
+.note{font-size:.78rem;color:#8a94b3;margin-top:22px}
+/* APP */
+.hero{position:relative;overflow:hidden;color:#fff;padding:36px 24px 90px;
  background:radial-gradient(circle at 85% 20%,rgba(236,72,153,.55),transparent 45%),radial-gradient(circle at 10% 90%,rgba(14,165,233,.55),transparent 45%),linear-gradient(125deg,#1e1b4b,#3730a3 55%,#6d28d9)}
-.hero svg.deco{position:absolute;right:-40px;top:-10px;width:420px;opacity:.13;fill:none;stroke:#fff;stroke-width:1.2}
 .wrap{position:relative;max-width:1000px;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:34px}
-.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:99px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(6px)}
-.clock{font-size:.9rem;opacity:.9}
-.hello{font-size:1.05rem;opacity:.9;margin:0 0 6px}
-h1{margin:0;font-size:clamp(2.1rem,6vw,3.4rem);font-weight:800;letter-spacing:-.02em}
-h1 span{background:linear-gradient(90deg,#67e8f9,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{margin:10px 0 0;opacity:.85;max-width:520px}
-main{max-width:1000px;margin:-34px auto 0;padding:0 24px 20px;position:relative}
-.search{width:100%;padding:18px 22px;font-size:1.05rem;border:0;border-radius:16px;background:#fff;color:inherit;box-shadow:0 12px 34px rgba(49,46,129,.22);margin-bottom:34px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:99px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.out{background:#fff;color:#4338ca;border:0;border-radius:99px;padding:8px 18px;font-weight:700;cursor:pointer}
+.hello{margin:0 0 6px;opacity:.9}
+h1.w{margin:0;font-size:clamp(1.9rem,5vw,3rem);font-weight:800}
+h1.w span{background:linear-gradient(90deg,#67e8f9,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:8px 0 0;opacity:.85}
+main{max-width:1000px;margin:-32px auto 0;padding:0 24px 20px;position:relative}
+.search{width:100%;padding:17px 22px;font-size:1.05rem;border:0;border-radius:16px;background:#fff;box-shadow:0 12px 34px rgba(49,46,129,.22);margin-bottom:32px}
 .search:focus{outline:3px solid #818cf8}
-.gh{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.gh{display:flex;align-items:center;gap:10px;margin:0 0 14px}
 .gh h2{margin:0;font-size:1.2rem}
 .gh .n{background:#e0e7ff;color:#4338ca;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:99px}
-.group{margin-bottom:36px}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-a.card{position:relative;display:block;background:#fff;border-radius:18px;padding:22px;text-decoration:none;color:inherit;overflow:hidden;
- box-shadow:0 2px 10px rgba(30,27,75,.07);transition:transform .25s,box-shadow .25s;animation:up .5s both}
-a.card::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--a),var(--b))}
-a.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px -8px var(--a)}
+.group{margin-bottom:34px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{position:relative;background:#fff;border-radius:18px;padding:22px;overflow:hidden;cursor:pointer;box-shadow:0 2px 10px rgba(30,27,75,.07);transition:transform .25s,box-shadow .25s;animation:up .5s both}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--a),var(--b))}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px -8px var(--a)}
 .ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 8px 18px -6px var(--a)}
 .ic svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .t{font-weight:700;font-size:1.15rem;margin:16px 0 4px}
-.d{color:#667094;font-size:.92rem;min-height:20px}
-.open{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:600;font-size:.9rem;color:var(--a)}
-.open i{font-style:normal;transition:transform .2s}
-a.card:hover .open i{transform:translateX(5px)}
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.hide{display:none}
-.none{text-align:center;color:#667094;padding:30px;display:none}
-footer{text-align:center;font-size:.7rem;color:#97a0bd;padding:26px}
+.d{color:#667094;font-size:.92rem}
+.open{margin-top:16px;font-weight:600;font-size:.9rem;color:var(--a)}
+footer{text-align:center;font-size:.7rem;color:#97a0bd;padding:24px}
+/* VIEWER + THANKS */
+#viewer{position:fixed;inset:0;background:#fff;z-index:50;display:none;flex-direction:column}
+#viewer.on{display:flex}
+.vb{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#312e81;color:#fff;font-weight:600}
+.vb button{background:#fff;color:#312e81;border:0;border-radius:99px;padding:8px 18px;font-weight:700;cursor:pointer}
+#frame{flex:1;border:0;width:100%}
+#thanks{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#312e81,#7c3aed,#db2777)}
+#thanks.on{display:flex}
+.tc{background:#fff;border-radius:24px;padding:42px 32px;max-width:440px;text-align:center;animation:up .5s both;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.tc .e{font-size:3.4rem}
+.tc h2{margin:10px 0 8px;font-size:1.8rem}
+.tc p{color:#667094;line-height:1.5}
+@media(max-width:800px){#login{flex-direction:column}.l-hero{padding:36px 24px;min-height:300px}.art{width:130px}}
 </style>
 </head>
 <body>
-<div class="hero">
-  <svg class="deco" viewBox="0 0 120 60"><circle cx="30" cy="35" r="20"/><circle cx="90" cy="35" r="20"/><path d="M50 32c6-5 14-5 20 0M10 30L2 10M110 30l8-20"/></svg>
-  <div class="wrap">
-    <div class="top"><div class="pill">Staff Portal</div><div class="clock" id="clock"></div></div>
-    <p class="hello" id="hello">Welcome</p>
+
+<!-- glasses artwork -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="opt" viewBox="0 0 200 80"><g fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="5" stroke-linecap="round"><rect x="8" y="12" width="78" height="56" rx="24"/><rect x="114" y="12" width="78" height="56" rx="24"/></g><path d="M86 34q14-10 28 0M8 28L0 18M192 28l8-10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+ <symbol id="sun" viewBox="0 0 200 80"><g fill="currentColor"><path d="M8 14h80v24q0 28-28 28H36Q8 66 8 38z"/><path d="M112 14h80v24q0 28-28 28h-24Q112 66 112 38z"/></g><path d="M88 26q12-8 24 0M8 22L0 12M192 22l8-10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M22 28q8-6 20-5M126 28q8-6 20-5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="l-hero">
+    <svg class="art g" style="color:#67e8f9;top:6%;right:8%;--r:-6deg;transform:rotate(-8deg)"><use href="#opt"/></svg>
+    <svg class="art g" style="color:#facc15;bottom:10%;right:14%;width:240px;animation-delay:-2s;transform:rotate(7deg)"><use href="#sun"/></svg>
+    <svg class="art g" style="color:#fda4af;bottom:6%;left:6%;width:170px;animation-delay:-4s;transform:rotate(-5deg)"><use href="#opt"/></svg>
+    <svg class="art g" style="color:#f472b6;top:34%;right:40%;width:150px;animation-delay:-1s;transform:rotate(10deg)"><use href="#sun"/></svg>
     <h1>Al Dar <span>Optics</span></h1>
-    <p class="sub">All your forms and tools in one place. Pick what you need below.</p>
+    <p>See clearly. Serve brilliantly. Your forms and tools, all in one place.</p>
+  </div>
+  <div class="l-form">
+    <form class="box" id="lf">
+      <h2>Welcome back 👓</h2>
+      <p class="s">Sign in with your staff or branch email.</p>
+      <label for="em">Email address</label>
+      <input class="f" id="em" type="email" placeholder="name@aldaroptics.com" autocomplete="email" required>
+      <button class="btn" type="submit">Sign in</button>
+      <div class="err" id="err"></div>
+      <div class="note">Trouble signing in? Contact your manager to get your email registered.</div>
+    </form>
   </div>
 </div>
-<main>
-  <input class="search" id="q" type="search" placeholder="🔍  Search forms and tools…" aria-label="Search">
-  <div id="root"></div>
-  <div class="none" id="none">No results found.</div>
-</main>
-<footer>© Al Dar Optics · Majeed</footer>
+
+<!-- APP -->
+<div id="app" class="hide">
+  <div class="hero">
+    <svg class="art g" style="color:rgba(255,255,255,.22);right:4%;top:20px;transform:rotate(-8deg)"><use href="#opt"/></svg>
+    <svg class="art g" style="color:rgba(250,204,21,.4);right:22%;top:90px;width:140px;animation-delay:-3s;transform:rotate(8deg)"><use href="#sun"/></svg>
+    <div class="wrap">
+      <div class="top"><div class="pill" id="role">Staff</div><button class="out" id="logout">Sign out</button></div>
+      <p class="hello" id="hello"></p>
+      <h1 class="w">Welcome, <span id="uname"></span></h1>
+      <p class="sub">Pick a form or tool below to get started.</p>
+    </div>
+  </div>
+  <main>
+    <input class="search" id="q" type="search" placeholder="🔍  Search forms and tools…" aria-label="Search">
+    <div id="root"></div>
+  </main>
+  <footer>© Al Dar Optics · Majeed</footer>
+</div>
+
+<div id="viewer"><div class="vb"><span id="vt"></span><button id="vc">Close</button></div><iframe id="frame" title="Form"></iframe></div>
+<div id="thanks"><div class="tc"><div class="e">🎉</div><h2 id="tt"></h2><p id="tm"></p><button class="btn" id="tb" style="margin-top:18px">Back to portal</button></div></div>
+
 <script>
-/* ADD NEW ITEMS: copy one line, change the values.
+/* ===== 1) REGISTERED USERS: add one line per staff / branch email (lowercase) ===== */
+var USERS={
+ "majeed@aldaroptics.com":{name:"Majeed",role:"Admin"},
+ "doha.branch@aldaroptics.com":{name:"Doha Branch",role:"Branch"},
+ "staff1@aldaroptics.com":{name:"Ahmed",role:"Staff"}
+};
+
+/* ===== 2) CARDS: copy one line to add. embed:true = opens inside portal and greets after submit =====
    icon: alert, shield, glasses, file, cart, users, chart, calendar
-   color: blue, red, purple, green, orange, teal, pink
-   group = section heading */
+   color: blue, red, purple, green, orange, teal, pink */
 var ITEMS=[
- {group:"Forms",icon:"alert",color:"red",title:"Incident Report",desc:"Report an incident",url:"https://docs.google.com/forms/d/e/1FAIpQLScqyU3cXQquRNeb6HozoFosmd4yZYryc7W5lVnSO5VSV-tLKQ/viewform?usp=header"},
- {group:"Forms",icon:"shield",color:"green",title:"Warranty Claim",desc:"Submit a warranty claim",url:"https://docs.google.com/forms/d/e/1FAIpQLSfT2VXgLQHY1nfn6vP_IY3e-1IGe-Z1mgRjrDDBg2fm_kOUHw/viewform?usp=header"},
- {group:"Applications",icon:"glasses",color:"purple",title:"Lens Store",desc:"Open the lens store",url:"https://script.google.com/macros/s/AKfycbyuQ5IdQe9gKX4LYx8m7zyfBLhZglFPlBg7YvTp5yEYod4NdIw-abwZHvLKWKyIq1ltCQ/exec"}
+ {group:"Forms",icon:"alert",color:"red",title:"Incident Report",desc:"Report an incident",embed:true,url:"https://docs.google.com/forms/d/e/1FAIpQLScqyU3cXQquRNeb6HozoFosmd4yZYryc7W5lVnSO5VSV-tLKQ/viewform"},
+ {group:"Forms",icon:"shield",color:"green",title:"Warranty Claim",desc:"Submit a warranty claim",embed:true,url:"https://docs.google.com/forms/d/e/1FAIpQLSfT2VXgLQHY1nfn6vP_IY3e-1IGe-Z1mgRjrDDBg2fm_kOUHw/viewform"},
+ {group:"Applications",icon:"glasses",color:"purple",title:"Lens Store",desc:"Open the lens store",embed:false,url:"https://script.google.com/macros/s/AKfycbyuQ5IdQe9gKX4LYx8m7zyfBLhZglFPlBg7YvTp5yEYod4NdIw-abwZHvLKWKyIq1ltCQ/exec"}
 ];
+
 var COLORS={blue:["#2563eb","#06b6d4"],red:["#ef4444","#f97316"],purple:["#7c3aed","#ec4899"],green:["#059669","#34d399"],orange:["#f59e0b","#ef4444"],teal:["#0d9488","#38bdf8"],pink:["#ec4899","#f43f5e"]};
 var ICONS={
  alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
@@ -78,4 +152,85 @@ var ICONS={
  cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11L21 7H6"/>',
  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14c2.2.6 3.5 2.4 3.5 6"/>',
  chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
- calendar:'<rect x="3" y="5" width="18" height="16"
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
+};
+
+var $=function(i){return document.getElementById(i)};
+var cur=null,KEY="aldar_user";
+
+function build(){
+  var root=$("root"),groups={},order=[],k=0;root.innerHTML="";
+  ITEMS.forEach(function(it){var g=it.group||"Links";if(!groups[g]){groups[g]=[];order.push(g);}groups[g].push(it);});
+  order.forEach(function(g){
+    var s=document.createElement("section");s.className="group";
+    s.innerHTML='<div class="gh"><h2></h2><span class="n"></span></div><div class="grid"></div>';
+    s.querySelector("h2").textContent=g;s.querySelector(".n").textContent=groups[g].length;
+    groups[g].forEach(function(it){
+      var c=COLORS[it.color]||COLORS.blue,a=document.createElement("div");
+      a.className="card";a.style.setProperty("--a",c[0]);a.style.setProperty("--b",c[1]);a.style.animationDelay=(k++*70)+"ms";
+      a.innerHTML='<div class="ic"><svg viewBox="0 0 24 24">'+(ICONS[it.icon]||ICONS.file)+'</svg></div><div class="t"></div><div class="d"></div><div class="open">Open →</div>';
+      a.querySelector(".t").textContent=it.title;a.querySelector(".d").textContent=it.desc;
+      a.onclick=function(){openItem(it)};
+      s.querySelector(".grid").appendChild(a);
+    });
+    root.appendChild(s);
+  });
+}
+function enter(email){
+  cur=USERS[email];
+  try{localStorage.setItem(KEY,email)}catch(e){}
+  var h=new Date().getHours();
+  $("hello").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+" 👋";
+  $("uname").textContent=cur.name;$("role").textContent=cur.role;
+  $("login").classList.add("hide");$("app").classList.remove("hide");
+  build();window.scrollTo(0,0);
+}
+function leave(){
+  try{localStorage.removeItem(KEY)}catch(e){}
+  cur=null;$("app").classList.add("hide");$("login").classList.remove("hide");$("em").value="";
+}
+$("lf").addEventListener("submit",function(e){
+  e.preventDefault();
+  var em=$("em").value.trim().toLowerCase();
+  if(USERS[em]){$("err").textContent="";enter(em);}
+  else $("err").textContent="This email is not registered. Please check it or contact your manager.";
+});
+$("logout").onclick=leave;
+
+function openItem(it){
+  if(!it.embed){window.open(it.url,"_blank","noopener");return;}
+  var f=$("frame"),loads=0,done=false;
+  $("vt").textContent=it.title;
+  f.onload=function(){
+    loads++;
+    if(loads>=2&&!done){
+      done=true;
+      $("tt").textContent="Thank you, "+cur.name+"!";
+      $("tm").textContent="Your "+it.title+" has been submitted successfully. We truly appreciate your effort. Have a wonderful day at Al Dar Optics!";
+      $("thanks").classList.add("on");
+    }
+  };
+  f.src=it.url.split("?")[0]+"?embedded=true";
+  $("viewer").classList.add("on");
+}
+function closeViewer(){
+  var f=$("frame");f.onload=null;f.src="about:blank";
+  $("viewer").classList.remove("on");$("thanks").classList.remove("on");
+}
+$("vc").onclick=closeViewer;$("tb").onclick=closeViewer;
+
+$("q").addEventListener("input",function(e){
+  var v=e.target.value.toLowerCase();
+  Array.prototype.forEach.call($("root").children,function(s){
+    var any=false;
+    Array.prototype.forEach.call(s.querySelectorAll(".card"),function(c){
+      var m=c.textContent.toLowerCase().indexOf(v)>=0;c.classList.toggle("hide",!m);if(m)any=true;
+    });
+    s.classList.toggle("hide",!any);
+  });
+});
+
+try{var saved=localStorage.getItem(KEY);if(saved&&USERS[saved])enter(saved);}catch(e){}
+</script>
+</body>
+</html>
